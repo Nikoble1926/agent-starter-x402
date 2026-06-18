@@ -1,0 +1,6 @@
+# FREE mode needs only this:
+requests>=2.31
+
+# PAID mode (x402 pay-per-call) — install when you add a wallet key:
+#   pip install 'x402[requests]>=2' eth-account>=0.11
+# (the x402 SDK ships sync helpers in x402.http.clients.requests)
