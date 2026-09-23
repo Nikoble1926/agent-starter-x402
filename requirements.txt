@@ -4,3 +4,8 @@ requests>=2.31
 # PAID mode (x402 pay-per-call) — install when you add a wallet key:
 #   pip install 'x402[requests]>=2' eth-account>=0.11
 # (the x402 SDK ships sync helpers in x402.http.clients.requests)
+
+# NANO rail (optional, feeless) — for x402_nano_client.py:
+#   pip install openai-agents-nano \
+#     --extra-index-url https://pandeveloper001.github.io/openai-agents-nano-x402/simple/
+# (reuses nano_pay.x402: request_with_payment / pick_nano_offer; no payment logic rebuilt)

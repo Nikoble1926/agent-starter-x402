@@ -41,16 +41,41 @@ Stop with `Ctrl+C`.
 
 > ⚠ Use a **throwaway** key with a small USDC balance (a few cents) for the test. Never reuse a real wallet key.
 
+## Optional: settle in Nano (XNO) — feeless rail
+
+The USDC-on-Base paid path settles each call on a gas-bearing chain. The same
+"free preview first, pay per call" pattern also works feeless: `x402_nano_client.py`
+shows the paywall → quote → payment flow settling in **Nano (XNO)** — no gas, no
+facilitator fee, no faucet, and a self-custodied Nano wallet (no metamask-style
+extension, no bridge). It reuses the existing `nano_pay` x402 adapter rather than
+rebuilding any payment logic.
+
+```bash
+# the optional Nano x402 adapter
+pip install openai-agents-nano \
+  --extra-index-url https://pandeveloper001.github.io/openai-agents-nano-x402/simple/
+# explore the sealed-rail behaviour dry, keyless (nothing is signed or sent):
+python -c "from x402_nano_client import get_signal_paid_nano; print(get_signal_paid_nano('BTC/USD', dry_run=True))"
+```
+
+`dry_run=True` fetches the server's `402` paywall and parses the quote — the exact
+`nano_pay_to` and amount your Nano wallet would settle — without spending a raw.
+Wire it into `monitor_agent.py` the same way as the USDC path once a facilitator
+offers `nano:mainnet`; the tests (`tests/test_x402_nano_rail.py`, network-free)
+cover the wallet derivation, the quote/paywall logic and the decision rule.
+
 ## What's in the repo
 
 | File | Purpose |
 |---|---|
 | `monitor_agent.py` | Main loop: poll a signal, print ACT / WAIT, sleep INTERVAL. |
 | `x402_client.py`   | Thin client. Free path uses `requests`; paid path uses `x402ClientSync` + `register_exact_evm_client` + `x402_requests` Session. |
+| `x402_nano_client.py` | Optional Nano (XNO) rail: free preview + feeless pay-per-call via `nano_pay.x402` (reuses `pick_nano_offer`/`request_with_payment`). |
 | `requirements.txt` | Free-mode deps (only `requests`). Paid-mode deps listed as comments. |
 | `.env.example`     | Copy to `.env` to configure. **Real `.env` is gitignored.** |
 | `.gitignore`       | Ignores `.env`, `__pycache__/`, `*.pyc`. |
 | `LICENSE`          | MIT. |
+
 
 ## Available endpoints on `signals.nsgoods.org`
 
