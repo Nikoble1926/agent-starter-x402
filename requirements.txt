@@ -6,6 +6,7 @@ requests>=2.31
 # (the x402 SDK ships sync helpers in x402.http.clients.requests)
 
 # NANO rail (optional, feeless) — for x402_nano_client.py:
-#   pip install openai-agents-nano \
-#     --extra-index-url https://pandeveloper001.github.io/openai-agents-nano-x402/simple/
-# (reuses nano_pay.x402: request_with_payment / pick_nano_offer; no payment logic rebuilt)
+#   pip install "feeless402>=0.2.8"
+# (feeless402 on PyPI ships the nano_pay adapter — Wallet/RPC/x402 —
+#  whose request_with_payment / pick_nano_offer this module reuses;
+#  no payment logic is rebuilt)

@@ -51,9 +51,9 @@ extension, no bridge). It reuses the existing `nano_pay` x402 adapter rather tha
 rebuilding any payment logic.
 
 ```bash
-# the optional Nano x402 adapter
-pip install openai-agents-nano \
-  --extra-index-url https://pandeveloper001.github.io/openai-agents-nano-x402/simple/
+# the optional Nano x402 adapter (shipped on PyPI; the nano_pay client it
+# carries provides the Wallet, RPC and x402 helpers this rail reuses)
+pip install "feeless402>=0.2.8"
 # explore the sealed-rail behaviour dry, keyless (nothing is signed or sent):
 python -c "from x402_nano_client import get_signal_paid_nano; print(get_signal_paid_nano('BTC/USD', dry_run=True))"
 ```
