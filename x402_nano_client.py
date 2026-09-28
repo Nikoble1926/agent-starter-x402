@@ -44,8 +44,8 @@ NANO_RPC_URL = os.getenv(
 NANO_MAX_RAW = int(os.getenv("NANO_MAX_RAW", "100000000000000000000000000"))
 DEMO_HINT = (
     "NANO rail needs nano_pay (the openai-agents-nano adapter):\n"
-    "    pip install openai-agents-nano --extra-index-url "
-    "https://pandeveloper001.github.io/openai-agents-nano-x402/simple/\n"
+    "    pip install "
+    "'openai-agents-nano @ git+https://github.com/dhyabi2/openai-agents-nano-x402'\n"
     f"(import failed: {getattr(nano_x402, '_NAMO_IMPORT_ERR', None) or 'nano_pay missing'})"
 )
 
